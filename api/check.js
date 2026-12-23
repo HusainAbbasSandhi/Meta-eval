@@ -38,6 +38,7 @@
 // Vercel deployment (a preview URL from a PR/branch works fine).
 
 const puppeteer = require("puppeteer-core");
+const { legalNameOnSite } = require("../lib/legal-name");
 
 // Must stay in sync with the @sparticuz/chromium-min version pinned in
 // package.json — if that version changes, update this URL to match
@@ -432,11 +433,23 @@ module.exports = async (req, res) => {
         tip: "Set up an SSL certificate and redirect http:// to https:// — most hosts (including Vercel) offer this for free.",
       };
 
-  // 2. Legal name visible — anywhere on the site
-  const legalPage = findTermPage(pages, legal);
-  const legalFound = !!legalPage;
+  // 2. Legal name visible — anywhere on the site, letter for letter (Meta's
+  // check is case sensitive). Written another way, we say how it is written.
+  const onSite = legalNameOnSite(pages, legal);
+  const legalPage = onSite.page;
+  const legalFound = onSite.exact;
+  const written = onSite.forms[0] || null;
   const legalNameCheck = legalFound
     ? { title: "Legal name is visible", status: "pass", message: `"${legal}" was found on the site${pageNote(legalPage)}.`, evidence: getSnippet(legalPage.text, legal) }
+    : written
+    ? {
+        // the title starts with "Legal name not found": the WhatsApp bot goes by that
+        title: "Legal name not found exactly as on the certificate",
+        status: "fail",
+        message: `The site has it as "${written.text}"${pageNote(written.page)}, not as "${legal}". Meta's first check is automated and needs the same words and the same capital letters.`,
+        tip: `Change it to exactly "${legal}". Otherwise it goes to a manual check, which can take up to 14 days and may be rejected.`,
+        evidence: getSnippet(written.page.text, written.text),
+      }
     : {
         title: "Legal name not found on the site",
         status: "fail",
@@ -483,7 +496,7 @@ module.exports = async (req, res) => {
     linkCheck = {
       title: "Legal name missing — can't confirm the link",
       status: "fail",
-      message: `"${display}" is on the site${pageNote(displayPage)}, but the legal name "${legal}" isn't found anywhere — so the two can't be linked.`,
+      message: `"${display}" is on the site${pageNote(displayPage)}, but the legal name "${legal}" isn't ${written ? "written exactly like that" : "found"} anywhere — so the two can't be linked.`,
       tip: "Add the legal name near the brand name, e.g. in the footer copyright line.",
     };
   } else {
@@ -558,5 +571,5 @@ module.exports = async (req, res) => {
   const pagesChecked = pages.map((p) => ({ label: p.label, url: p.url }));
   const pagesFailed = failedPages.map((p) => ({ label: p.label, url: p.url, reason: p.reason }));
 
-  return res.status(200).json({ target, checks, pagesChecked, pagesFailed, unreachable: false });
+  return res.status(200).json({ target, checks, pagesChecked, pagesFailed, unreachable: false, legalName: { exact: legalFound, forms: onSite.forms.map((f) => f.text) } });
 };
