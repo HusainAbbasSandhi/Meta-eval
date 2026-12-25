@@ -508,22 +508,12 @@ module.exports = async (req, res) => {
     };
   }
 
-  // 4. Consistent casing — across every page checked
-  const caseInsensitive = new RegExp(`\\b${escapeRegex(display)}\\b`, "gi");
-  const allMatches = allText.match(caseInsensitive) || [];
-  const variants = [...new Set(allMatches)].filter((v) => v !== display);
+  // 4. Same spelling. Capital letters do not count (Gupshup, 2026-12-25), so a name that is found is spelled right.
   let castingCheck;
   if (!displayFound) {
-    castingCheck = { title: "Can't verify spelling — name not found", status: "fail", message: "Can't check casing consistency because the display name wasn't found on the site." };
-  } else if (variants.length === 0) {
-    castingCheck = { title: "Spelling is consistent", status: "pass", message: `Every occurrence matches "${display}" exactly.` };
+    castingCheck = { title: "Can't verify spelling — name not found", status: "fail", message: "Can't check the spelling because the display name wasn't found on the site." };
   } else {
-    castingCheck = {
-      title: "Inconsistent spelling found",
-      status: "warn",
-      message: `Found variant spelling(s) of the name: ${variants.slice(0, 5).map((v) => `"${v}"`).join(", ")}. Meta treats these as different names.`,
-      tip: `Standardize every instance on the site to read exactly "${display}".`,
-    };
+    castingCheck = { title: "Spelling is consistent", status: "pass", message: `The site has the name as "${display}". Capital letters do not matter.` };
   }
 
   // 5. Contact details — first page (in priority order) that has one

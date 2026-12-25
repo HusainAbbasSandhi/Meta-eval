@@ -273,7 +273,7 @@
         <div class="mini-check" role="button" tabindex="0" onclick="revealDetail(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealDetail(0);}"><div class="mini-tick">✓</div><div class="mini-check-body"><h4>Live &amp; public</h4><p>No login walls or "under construction" pages.</p></div><div class="mini-check-arrow">→</div></div>
         <div class="mini-check" role="button" tabindex="0" onclick="revealDetail(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealDetail(1);}"><div class="mini-tick">✓</div><div class="mini-check-body"><h4>Legal name visible</h4><p>Your registered entity name shown somewhere on-site.</p></div><div class="mini-check-arrow">→</div></div>
         <div class="mini-check" role="button" tabindex="0" onclick="revealDetail(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealDetail(2);}"><div class="mini-tick">✓</div><div class="mini-check-body"><h4>Display name linked</h4><p>Brand name visibly connected to the legal entity.</p></div><div class="mini-check-arrow">→</div></div>
-        <div class="mini-check" role="button" tabindex="0" onclick="revealDetail(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealDetail(3);}"><div class="mini-tick">✓</div><div class="mini-check-body"><h4>Consistent spelling</h4><p>Same casing and spacing as your WhatsApp request.</p></div><div class="mini-check-arrow">→</div></div>
+        <div class="mini-check" role="button" tabindex="0" onclick="revealDetail(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealDetail(3);}"><div class="mini-tick">✓</div><div class="mini-check-body"><h4>Consistent spelling</h4><p>Same words and spacing as your WhatsApp request.</p></div><div class="mini-check-arrow">→</div></div>
         <div class="mini-check" role="button" tabindex="0" onclick="revealDetail(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealDetail(4);}"><div class="mini-tick">✓</div><div class="mini-check-body"><h4>Working contact</h4><p>A reachable phone number, email, or contact form.</p></div><div class="mini-check-arrow">→</div></div>
         <div class="mini-check" role="button" tabindex="0" onclick="revealDetail(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealDetail(5);}"><div class="mini-tick">✓</div><div class="mini-check-body"><h4>Language match</h4><p>Site content matches your requested display language.</p></div><div class="mini-check-arrow">→</div></div>
       </div>
@@ -310,7 +310,7 @@
               <input type="text" id="displayName" placeholder="e.g. Reelo" />
               <div class="field-tick" id="tick-display">✓</div>
             </div>
-            <div class="why-text" id="why-display">This is the name customers see on WhatsApp. Type it exactly as requested — casing and spacing matter.</div>
+            <div class="why-text" id="why-display">This is the name customers see on WhatsApp. Type it as requested — spelling and spacing matter, capital letters don't.</div>
           </div>
 
           <div class="field" style="margin-bottom:22px;">
@@ -388,12 +388,12 @@
     </div>
 
     <div class="detail-item" id="detail-3" data-reveal>
-      <div class="detail-head" onclick="toggleDetail(3)"><div class="detail-num">4</div><div class="detail-head-text"><h4>Consistent spelling, spacing &amp; casing</h4><p class="detail-summary">Your brand name should look exactly the same everywhere.</p></div><div class="detail-chev">▾</div></div>
+      <div class="detail-head" onclick="toggleDetail(3)"><div class="detail-num">4</div><div class="detail-head-text"><h4>Consistent spelling &amp; spacing</h4><p class="detail-summary">Your brand name should be spelled the same everywhere.</p></div><div class="detail-chev">▾</div></div>
       <div class="detail-body"><div class="detail-body-inner">
-        <p class="detail-explain">Computers treat "Coffee King", "CoffeeKing", and "coffee king" as three different names. Your website needs to spell your brand name exactly the way you're requesting it on WhatsApp — same capital letters, same spacing.</p>
+        <p class="detail-explain">"Coffee King" and "CoffeeKing" count as two different names. Your website needs to spell your brand name the way you're requesting it on WhatsApp, with the same words and spacing. Capital letters don't matter: "COFFEE KING" is fine too.</p>
         <div class="eg-box">
-          <div class="eg-row good"><span class="eg-mark">✓</span><span>Requesting "Reelo" on WhatsApp, and the website says "Reelo" everywhere — logo, footer, everywhere.</span></div>
-          <div class="eg-row bad"><span class="eg-mark">✕</span><span>Requesting "Reelo", but the site's logo says "REELO" and the footer says "Reelo App."</span></div>
+          <div class="eg-row good"><span class="eg-mark">✓</span><span>Requesting "Coffee King" on WhatsApp, and the website says "Coffee King" or "COFFEE KING".</span></div>
+          <div class="eg-row bad"><span class="eg-mark">✕</span><span>Requesting "Coffee King", but the site only says "CoffeeKing" or "The Coffee Kings".</span></div>
         </div>
         <div class="quick-test"><span>🧪</span><span><b>Try it:</b> write down exactly how you're requesting the name on WhatsApp, then search the site for that exact spelling.</span></div>
       </div></div>
