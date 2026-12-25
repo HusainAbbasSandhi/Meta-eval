@@ -7,9 +7,14 @@ const on = (text, legal = "QUILLMARK VENTURES PRIVATE LIMITED") => {
   return r.exact ? "exact" : r.forms.map((f) => f.text);
 };
 
-test("letter for letter, capitals included", () => {
+test("the same words are the legal name, whatever the capitals", () => {
   assert.equal(on("© 2026 QUILLMARK VENTURES\n PRIVATE LIMITED. All rights reserved"), "exact");
-  assert.deepEqual(on("A unit of Quillmark Ventures Private Limited HOME"), ["Quillmark Ventures Private Limited"]);
+  assert.equal(on("A unit of Quillmark Ventures Private Limited HOME"), "exact");
+});
+test("in other capitals only as whole words, never inside another word", () => {
+  assert.deepEqual(on("Meet Kushal, our chef", "USHA"), []);
+  assert.equal(on("Run by Usha.", "USHA"), "exact");
+  assert.equal(on("Tern Foods (India) LLP", "TERN FOODS (INDIA) LLP"), "exact");
 });
 test("the short forms are seen for what they are", () => {
   assert.deepEqual(on("A unit of Quillmark Ventures Pvt Ltd HOME ABOUT US"), ["Quillmark Ventures Pvt Ltd"]);
